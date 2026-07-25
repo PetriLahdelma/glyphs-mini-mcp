@@ -48,6 +48,13 @@ def _font() -> GSFont:
     return f
 
 
+def _save(font: GSFont, path: str) -> None:
+    """Save a .glyphs file, creating the parent directory if it doesn't exist."""
+    parent = os.path.dirname(os.path.abspath(path))
+    os.makedirs(parent, exist_ok=True)
+    font.save(path)
+
+
 def _master(font: GSFont) -> GSFontMaster:
     if not font.masters:
         raise RuntimeError("Font has no master. Create the font with glyphs_new_font.")
@@ -273,7 +280,7 @@ def glyphs_new_font(params: NewFontInput) -> str:
     sp = GSGlyph("space"); sp.unicode = "0020"; f.glyphs.append(sp)
     ls = GSLayer(); ls.layerId = m.id; ls.width = 250; sp.layers.append(ls)
     _STATE["font"], _STATE["path"] = f, params.path
-    f.save(params.path)
+    _save(f, params.path)
     return _ok(f"Created and saved '{params.family_name}' to {params.path}", summary=_summary(f))
 
 
@@ -298,7 +305,7 @@ def glyphs_save_font() -> str:
     Returns: JSON {ok, message, path}.
     """
     f = _font()
-    f.save(_STATE["path"])
+    _save(f, _STATE["path"])
     return _ok(f"Saved {_STATE['path']}", path=_STATE["path"])
 
 
@@ -460,7 +467,7 @@ def glyphs_render_specimen(params: RenderInput) -> str:
     """
     from PIL import Image, ImageDraw, ImageFont
     f = _font()
-    f.save(_STATE["path"])
+    _save(f, _STATE["path"])
     base = os.path.splitext(_STATE["path"])[0]
     out = params.out_path or (base + "-specimen.png")
     with tempfile.TemporaryDirectory() as td:
@@ -491,7 +498,7 @@ def glyphs_open_in_mini() -> str:
     from disk (Mini has no scripting to force it). Returns JSON {ok, path}.
     """
     f = _font()
-    f.save(_STATE["path"])
+    _save(f, _STATE["path"])
     proc = subprocess.run(["open", "-a", "Glyphs Mini", _STATE["path"]], capture_output=True, text=True)
     if proc.returncode != 0:
         return json.dumps({"ok": False, "error": proc.stderr or "could not open Glyphs Mini",
