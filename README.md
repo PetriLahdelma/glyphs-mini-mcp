@@ -90,3 +90,27 @@ close and let `glyphs_open_in_mini` reopen it) to see the latest changes.
 - `server.py` — the FastMCP stdio server (`glyphs_mini_mcp`)
 - `run-mcp.sh` — launcher used by `claude mcp add`
 - `requirements.txt`, `test_smoke.py`, `test_stdio.py`
+
+## Trademarks & affiliation
+
+"Glyphs" and "Glyphs Mini" are trademarks of Glyphs GmbH. This project is an
+independent, unofficial tool and is **not affiliated with or endorsed by
+Glyphs GmbH**. The name is used only to describe file-format compatibility
+(nominative use). It uses **no Glyphs proprietary code or SDK** — it reads and
+writes the open `.glyphs` format via the third-party, Apache-2.0
+[glyphsLib](https://github.com/googlefonts/glyphsLib), and it launches an
+already-installed Glyphs Mini via macOS `open`.
+
+## Licenses
+
+This project is MIT (see [LICENSE](LICENSE)). It depends on, but does not vendor,
+these third-party packages (installed from PyPI):
+
+| Package | License |
+|---|---|
+| glyphsLib, fontmake | Apache-2.0 |
+| fontTools, mcp, pydantic | MIT |
+| skia-pathops | BSD-3-Clause |
+| Pillow | HPND |
+
+All permissive and compatible; there is no copyleft dependency.
